@@ -1,0 +1,121 @@
+/* ── Google Fonts ─────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Fira+Code:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ── Tailwind (must be in this exact order) ───────────────────────────── */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base styles ──────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: #080c1a;
+    color: #e2e8f0;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar       { width: 5px; }
+  ::-webkit-scrollbar-track { background: #080c1a; }
+  ::-webkit-scrollbar-thumb { background: #7c3aed55; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #7c3aed; }
+}
+
+/* ── Reusable component classes ───────────────────────────────────────── */
+@layer components {
+  /* Section container */
+  .section-wrap {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Section padding */
+  .section-pad {
+    @apply py-20 sm:py-28;
+  }
+
+  /* Buttons */
+  .btn-cyan {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-lg
+           font-fira text-[13px] font-medium text-cyan
+           border border-cyan
+           hover:bg-cyan/10 hover:-translate-y-0.5
+           transition-all duration-300;
+  }
+  .btn-white {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-lg
+           font-fira text-[13px] font-medium text-slate-200
+           border border-white/25
+           hover:bg-white/5 hover:border-white/50 hover:-translate-y-0.5
+           transition-all duration-300;
+  }
+  .btn-purple {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-lg
+           font-fira text-[13px] font-semibold text-white
+           bg-purple border-none
+           hover:bg-purple/80 hover:-translate-y-0.5
+           transition-all duration-300;
+  }
+
+  /* Cards */
+  .glass-card {
+    @apply bg-white/[0.025] border border-white/[0.07]
+           rounded-2xl p-6
+           hover:bg-white/[0.04] hover:-translate-y-1.5 hover:border-white/[0.12]
+           transition-all duration-300;
+  }
+
+  /* Section title */
+  .section-tag {
+    @apply font-fira text-[11px] tracking-[3px] uppercase mb-3;
+  }
+  .section-title {
+    @apply font-syne font-extrabold leading-[1.1] text-white;
+    font-size: clamp(28px, 5vw, 46px);
+  }
+  .section-line {
+    @apply w-14 h-[3px] rounded-full mt-3;
+  }
+
+  /* Nav link */
+  .nav-link {
+    @apply font-fira text-xs tracking-wider px-4 py-2 rounded-md
+           text-slate-400 hover:text-cyan
+           transition-all duration-200;
+  }
+  .nav-link.active {
+    @apply text-cyan bg-cyan/10;
+  }
+
+  /* Skill bar track */
+  .skill-track {
+    @apply h-[5px] rounded-full overflow-hidden;
+    background: rgba(255,255,255,0.07);
+  }
+}
+
+/* ── Custom utilities ─────────────────────────────────────────────────── */
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #7c3aed, #22d3ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .border-gradient {
+    border: 2px solid transparent;
+    background:
+      linear-gradient(#080c1a, #080c1a) padding-box,
+      linear-gradient(135deg, #22d3ee, #7c3aed, #22d3ee) border-box;
+  }
+  .glow-purple { box-shadow: 0 0 24px rgba(124,58,237,0.4); }
+  .glow-cyan   { box-shadow: 0 0 24px rgba(34,211,238,0.3); }
+  .bg-grid {
+    background-image: linear-gradient(rgba(34,211,238,0.025) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(34,211,238,0.025) 1px, transparent 1px);
+    background-size: 55px 55px;
+  }
+}
